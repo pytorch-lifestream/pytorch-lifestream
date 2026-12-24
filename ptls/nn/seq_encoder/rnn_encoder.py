@@ -5,10 +5,10 @@ from torch import nn as nn
 
 from ptls.data_load.padded_batch import PaddedBatch
 from ptls.nn.seq_encoder.abs_seq_encoder import AbsSeqEncoder
-from ptls.nn.seq_step import LastStepEncoder, LastMaxAvgEncoder
+from ptls.nn.seq_step import FirstStepEncoder, LastStepEncoder, LastMaxAvgEncoder
 
 REDUCE_DICT = {'last_step': LastStepEncoder,
-               'first_step': LastStepEncoder,
+               'first_step': FirstStepEncoder,
                'last_max_avg': LastMaxAvgEncoder}
 
 RNN_MODEL_DICT = {'lstm': nn.LSTM,
