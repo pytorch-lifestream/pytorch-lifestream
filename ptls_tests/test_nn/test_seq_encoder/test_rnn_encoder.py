@@ -79,3 +79,19 @@ def test_last_step():
 
     h = model(x)
     assert h.shape == (4, 6)
+
+
+def test_first_step():
+    model = RnnEncoder(
+        input_size=5,
+        hidden_size=6,
+        is_reduce_sequence=True,
+        reducer='first_step',
+    )
+
+    x = get_data()
+
+    h = model(x)
+    model.is_reduce_sequence = False
+    out = model(x)
+    torch.testing.assert_close(h, out.payload[:, 0])
